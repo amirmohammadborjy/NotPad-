@@ -1,18 +1,31 @@
-import React  from "react";
+import React, { useState }  from "react";
 
 
-function AddForm()
+function AddForm({noteHandler})
 {
+    const [singleNote, setSingleNote] = useState({text : "", title : "", status : "open"})
+
+    const noteTitleHandler = (e) => {
+        setSingleNote(prev => ({...prev, title : e.target.value}))
+    }
+    
+    const noteTextHandler = (e) => {
+        setSingleNote(singleNote => ({...singleNote, text : e.target.value}))
+    }
+
     return(
         <>
-        <section className="note-system_add">
+        <div className="note-system">
+            <section className="note-system_add">
             <h2 className="note-system_add-title">Add New Note</h2>
-            <form action="#" className="note-system_form">
-                <input type="text" className="note-system_form-title" placeholder="Note title" />
-                <input type="text" className="note-system_form-description" placeholder="Note description" />
-                <input type="submit" className="note-system_form-submit" value="Add New Note" />
-            </form>
-        </section>
+            <div className="note-system_form">
+                <input value={singleNote.title} type="text" className="note-system_form-title" placeholder="Note title" onChange={(e) => {noteTitleHandler(e)}} />
+                <input value={singleNote.text} type="text" className="note-system_form-description" placeholder="Note description" onChange={(e) => {noteTextHandler(e)}} />
+                <button className="note-system_form-submit" onClick={()=>noteHandler(singleNote)}>Add New Note</button>
+            </div>
+            </section>
+        </div>
+        
         </>
     )
 }
